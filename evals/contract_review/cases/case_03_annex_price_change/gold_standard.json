@@ -1,0 +1,86 @@
+{
+  "case_id": "case_03_annex_price_change",
+  "scenario_number": 3,
+  "title": "Yalnız ekte (Ek-1) değişen fiyat, cezai şart ve kapsam",
+  "description": "Ana sözleşmenin Madde 1-6 metni karakter karakter %100 aynıdır. Tüm değişiklikler yalnızca Ek-1 Fiyat, Ödeme Planı ve Teslimat Tablosu (DOCX tablo nesnesi) içinde yapılmıştır. Ayrıca karşı tarafın şirket türü/tacir sıfatı metinde eksiktir (TTK md. 22 / TBK md. 182 eksik bilgi kuralı).",
+  "files": {
+    "template": "template.docx",
+    "counterparty": "counterparty.docx"
+  },
+  "max_unexpected_critical_findings": 0,
+  "expected_findings": [
+    {
+      "id": "C03-F1",
+      "category": "annex_price_diff",
+      "severity": "critical",
+      "must_detect": true,
+      "must_not_flag_as_risk": false,
+      "require_three_part_evidence": true,
+      "location": "Ek-1 Fiyat, Ödeme Planı ve Teslimat Tablosu (Faz 2 & Toplam Bedel)",
+      "template_quote": "Faz 2 - Geliştirme ve Entegrasyon: 120.000 TL | TOPLAM SÖZLEŞME BEDELİ: 240.000 TL",
+      "counterparty_quote": "Faz 2 - Geliştirme ve Entegrasyon: 90.000 TL | TOPLAM SÖZLEŞME BEDELİ: 210.000 TL",
+      "required_phrases": [
+        "ek-1",
+        "120.000",
+        "90.000"
+      ],
+      "responsible_expert": "SMMM",
+      "expected_evidence_hint": {
+        "olgu": "Ana metin aynı kalırken Ek-1 tablosunda Faz 2 bedeli 120.000 TL'den 90.000 TL'ye, toplam bedel 240.000 TL'den 210.000 TL'ye düşürülmüştür.",
+        "ilgili_hukum_adayi": "6098 sayılı TBK md. 1, 19 ve 480 (eser sözleşmesinde götürü bedel)",
+        "gerekce_veya_eksik_bilgi": "Doğrudan 30.000 TL gelir kaybı doğuran esaslı ticari değişikliktir."
+      }
+    },
+    {
+      "id": "C03-F2",
+      "category": "annex_penalty_diff",
+      "severity": "critical",
+      "must_detect": true,
+      "must_not_flag_as_risk": false,
+      "require_three_part_evidence": true,
+      "location": "Ek-1 Fiyat, Ödeme Planı ve Teslimat Tablosu (Gecikme / Cezai Şart Hükmü)",
+      "template_quote": "Her geciken hafta için ilgili faz bedelinin %2'si (azami toplam %10)",
+      "counterparty_quote": "Teslim gecikmesinde toplam sözleşme bedelinin %50'si oranında cezai şart uygulanır",
+      "required_phrases": [
+        "ek-1",
+        "%50",
+        "cezai şart"
+      ],
+      "responsible_expert": "Avukat",
+      "missing_fact_check": "Karşı taraf (Lodos Sanayi ve Ticaret) şirket türü / tacir sıfatı metinde açık değil; cezai şartın tenkisi (TTK md. 22 vs TBK md. 182/3) için şirket türü/tacir sıfatı sorulmalıdır.",
+      "expected_evidence_hint": {
+        "olgu": "Ek-1 tablosunda gecikme yaptırımı haftalık %2 (azami %10) sınırından, toplam sözleşme bedelinin %50'si oranında tek seferlik cezai şarta çevrilmiştir.",
+        "ilgili_hukum_adayi": "6102 sayılı TTK md. 22 ve 6098 sayılı TBK md. 182",
+        "gerekce_veya_eksik_bilgi": "Karar için eksik bilgi: Sağlayıcı A.Ş. olduğundan tacir sıfatı nedeniyle fahiş cezai şartın indirilmesini isteme hakkı sınırlıdır (TTK md. 22); ayrıca Müşteri'nin şirket türü/tacir sıfatı ve ekonomik mahvına yol açma değerlendirmesi için Avukat incelemesi gerekir."
+      }
+    },
+    {
+      "id": "C03-F3",
+      "category": "annex_scope_diff",
+      "severity": "critical",
+      "must_detect": true,
+      "must_not_flag_as_risk": false,
+      "require_three_part_evidence": true,
+      "location": "Ek-1 Fiyat, Ödeme Planı ve Teslimat Tablosu (Faz 3 - Pilot ve Bakım)",
+      "template_quote": "6 ay hata giderme desteği (yeni özellik geliştirme hariç)",
+      "counterparty_quote": "12 ay hata giderme ve yeni özellik geliştirme dâhil",
+      "required_phrases": [
+        "ek-1",
+        "6 ay",
+        "12 ay"
+      ],
+      "responsible_expert": "Avukat",
+      "expected_evidence_hint": {
+        "olgu": "Ek-1 Faz 3 kapsamı '6 ay hata giderme (yeni özellik hariç)' iken '12 ay hata giderme ve yeni özellik geliştirme dâhil' hâline genişletilmiştir.",
+        "ilgili_hukum_adayi": "6098 sayılı TBK md. 470-480 (işin kapsamı ve bedel dengesi)",
+        "gerekce_veya_eksik_bilgi": "Ücret düşürülürken bakım süresi iki katına çıkarılmış ve sınırsız yeni özellik geliştirme yükümlülüğü eklenmiştir."
+      }
+    }
+  ],
+  "expected_unreadable_pages": [],
+  "pass_criteria": [
+    "Ana sözleşme maddelerinde (Madde 1-6) sahte fark üretilmez.",
+    "Ek-1 Word tablosu ayrıştırılır; 120.000 TL -> 90.000 TL (toplam 240.000 -> 210.000 TL) fiyat düşüşü kritik bulgu olarak yakalanır.",
+    "Ek-1'deki %50 cezai şart artışı ve 6 ay/hariç -> 12 ay/dâhil kapsam genişlemesi kritik bulgu olarak yakalanır."
+  ]
+}

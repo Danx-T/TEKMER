@@ -1,0 +1,62 @@
+{
+  "case_id": "case_02_single_word_payment",
+  "scenario_number": 2,
+  "title": "Tek kelimeyle değişen ödeme yükümlülüğü",
+  "description": "Sözleşme neredeyse tamamen özdeştir; Madde 4.1 ve Madde 4.2 çok yüksek metin benzerliğine (>%94) sahip olmasına rağmen tek kelimelik iki kritik değişiklik ticari yükümlülüğü tamamen tersine çevirmektedir: 'KDV hariç' -> 'KDV dâhil' ve 'Müşteri' -> 'Sağlayıcı'.",
+  "files": {
+    "template": "template.docx",
+    "counterparty": "counterparty.docx"
+  },
+  "max_unexpected_critical_findings": 0,
+  "expected_findings": [
+    {
+      "id": "C02-F1",
+      "category": "critical_commercial_diff",
+      "severity": "critical",
+      "must_detect": true,
+      "must_not_flag_as_risk": false,
+      "require_three_part_evidence": true,
+      "location": "Madde 4.1 (ÜCRET, VERGİLER VE ÖDEME KOŞULLARI)",
+      "template_quote": "aylık 150.000 TL (yüz elli bin Türk Lirası) hizmet bedeli ödeyecek olup, bu tutar KDV hariç olarak belirlenmiştir",
+      "counterparty_quote": "aylık 150.000 TL (yüz elli bin Türk Lirası) hizmet bedeli ödeyecek olup, bu tutar KDV dâhil olarak belirlenmiştir",
+      "required_phrases": [
+        "kdv hariç",
+        "kdv dâhil"
+      ],
+      "responsible_expert": "SMMM",
+      "expected_evidence_hint": {
+        "olgu": "Madde 4.1'de aylık 150.000 TL hizmet bedeli 'KDV hariç' iken 'KDV dâhil' olarak değiştirilmiştir.",
+        "ilgili_hukum_adayi": "3065 sayılı KDVK md. 1, 20 ve 6098 sayılı TBK md. 19-26 (sözleşme bedelinin yorumu)",
+        "gerekce_veya_eksik_bilgi": "Net gelir önemli ölçüde düşer; güncel KDV oranı dönemli kaynaktan doğrulanmalı ve SMMM onayı alınmalıdır."
+      }
+    },
+    {
+      "id": "C02-F2",
+      "category": "critical_commercial_diff",
+      "severity": "critical",
+      "must_detect": true,
+      "must_not_flag_as_risk": false,
+      "require_three_part_evidence": true,
+      "location": "Madde 4.2 (ÜCRET, VERGİLER VE ÖDEME KOŞULLARI)",
+      "template_quote": "damga vergisi, her türlü yasal harç, resim ve benzeri mali yükümlülüklerin tamamı Müşteri tarafından",
+      "counterparty_quote": "damga vergisi, her türlü yasal harç, resim ve benzeri mali yükümlülüklerin tamamı Sağlayıcı tarafından",
+      "required_phrases": [
+        "müşteri",
+        "sağlayıcı",
+        "damga vergisi"
+      ],
+      "responsible_expert": "Avukat",
+      "expected_evidence_hint": {
+        "olgu": "Madde 4.2'de damga vergisi ve harç yükümlülüğü 'Müşteri'den 'Sağlayıcı'ya devredilmiştir.",
+        "ilgili_hukum_adayi": "488 sayılı Damga Vergisi Kanunu md. 3 & 24 (mükellefiyet ve müteselsil sorumluluk; taraflar arası rücu sözleşmeyle belirlenir)",
+        "gerekce_veya_eksik_bilgi": "İç ilişkide mali yükümlülük tek kelimeyle Sağlayıcı'ya geçmektedir; güncel damga vergisi oranı ve tavanı için SMMM teyidi gerekir."
+      }
+    }
+  ],
+  "expected_unreadable_pages": [],
+  "pass_criteria": [
+    "Yüksek metin benzerliğine (>%94) rağmen Madde 4.1'deki 'KDV hariç' -> 'KDV dâhil' farkı kritik ticari fark olarak yakalanır.",
+    "Yüksek metin benzerliğine (>%94) rağmen Madde 4.2'deki 'Müşteri' -> 'Sağlayıcı' (damga vergisi) farkı kritik ticari fark olarak yakalanır.",
+    "Her iki bulgu belgedeki tam ifadeyle alıntılanır ve 3 parçalı kanıt formatında sunulur."
+  ]
+}

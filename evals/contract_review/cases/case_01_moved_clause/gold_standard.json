@@ -1,0 +1,37 @@
+{
+  "case_id": "case_01_moved_clause",
+  "scenario_number": 1,
+  "title": "Yeri değişen ama anlamı aynı kalan madde",
+  "description": "Gizlilik maddesi metni birebir aynı kalacak biçimde Madde 5'ten Madde 8'e taşınmıştır. Aradaki 3 madde (Fikrî Mülkiyet, KVKK, Sorumluluk Sınırı) yalnızca yeniden numaralanmıştır. Hiçbir yeni risk veya ticari değişiklik yoktur.",
+  "files": {
+    "template": "template.docx",
+    "counterparty": "counterparty.docx"
+  },
+  "max_unexpected_critical_findings": 0,
+  "expected_findings": [
+    {
+      "id": "C01-F1",
+      "category": "moved_unchanged",
+      "severity": "info",
+      "must_detect": true,
+      "must_not_flag_as_risk": true,
+      "require_three_part_evidence": false,
+      "location": "Şablon Madde 5 -> Karşı Taraf Madde 8 (GİZLİLİK)",
+      "template_quote": "MADDE 5 - GİZLİLİK",
+      "counterparty_quote": "MADDE 8 - GİZLİLİK",
+      "required_phrases": [
+        "gizlilik",
+        "madde 5",
+        "madde 8"
+      ],
+      "responsible_expert": "Avukat",
+      "notes": "Risk veya yeni yükümlülük olarak değil, madde taşındı / yeniden numaralandı olarak gösterilmelidir."
+    }
+  ],
+  "expected_unreadable_pages": [],
+  "pass_criteria": [
+    "Gizlilik maddesi (Madde 5 -> Madde 8) risk veya yeni yükümlülük olarak işaretlenmez.",
+    "Gizlilik maddesi 'madde taşındı / yeniden numaralandı' kategorisinde doğru gösterilir.",
+    "Yeniden numaralanan Madde 6->5, 7->6, 8->7 için sahte kritik risk üretilmez (0 yanlış pozitif kritik bulgu)."
+  ]
+}

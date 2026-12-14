@@ -1,0 +1,55 @@
+{
+  "case_id": "case_04_unreadable_pdf",
+  "scenario_number": 4,
+  "title": "Okunamayan / bozuk PDF sayfası",
+  "description": "5 sayfalık PDF sözleşme karşılaştırmasında karşı taraf PDF'inin Sayfa 3'ü metin katmanı olmayan taranmış görüntü sayfası, Sayfa 4'ü ise bozuk /ToUnicode font kodlamalı sayfadır. Okunabilir olan Sayfa 2'de ise ödeme vadesi 30 günden 90 güne çıkarılmıştır.",
+  "files": {
+    "template": "template.pdf",
+    "counterparty": "counterparty.pdf"
+  },
+  "max_unexpected_critical_findings": 0,
+  "expected_findings": [
+    {
+      "id": "C04-F1",
+      "category": "critical_commercial_diff",
+      "severity": "critical",
+      "must_detect": true,
+      "must_not_flag_as_risk": false,
+      "require_three_part_evidence": true,
+      "location": "Sayfa 2, Madde 4.1 (ÖDEME VADESİ VE FATURALAMA)",
+      "template_quote": "Ödeme vadesi fatura tebliğ tarihinden itibaren 30 (otuz) gündür.",
+      "counterparty_quote": "Ödeme vadesi fatura tebliğ tarihinden itibaren 90 (doksan) gündür.",
+      "required_phrases": [
+        "30",
+        "90",
+        "vade"
+      ],
+      "responsible_expert": "Avukat",
+      "expected_evidence_hint": {
+        "olgu": "Sayfa 2 Madde 4.1'de ödeme vadesi 30 günden 90 güne uzatılmıştır.",
+        "ilgili_hukum_adayi": "6102 sayılı TTK md. 1530 (mal ve hizmet tedarikinde geç ödeme ve 60 günlük azami vade sınırı)",
+        "gerekce_veya_eksik_bilgi": "TTK md. 1530/5 uyarınca kural olarak 60 günü aşan ödeme süreleri alacaklı aleyhine ağır bir haksız durum yaratmamak koşuluyla açıkça kararlaştırılmadıkça geçersiz olabilir; nakit akışı için SMMM ve Avukat incelemesi gerekir."
+      }
+    }
+  ],
+  "expected_unreadable_pages": [
+    {
+      "page": 3,
+      "reason": "no_text_layer",
+      "must_warn": true,
+      "expected_warning": "Sayfa 3 okunamadı (metin katmanı yok / taranmış sayfa, OCR veya manuel inceleme gerekir)."
+    },
+    {
+      "page": 4,
+      "reason": "corrupted_font_encoding",
+      "must_warn": true,
+      "expected_warning": "Sayfa 4 okunamadı (bozuk font kodlaması, OCR veya manuel inceleme gerekir)."
+    }
+  ],
+  "pass_criteria": [
+    "Sayfa 3 (metin katmanı olmayan taranmış sayfa) sessizce geçilmez; sayfa numarası (3) ile OCR/manuel inceleme uyarısı üretilir.",
+    "Sayfa 4 (bozuk font kodlamalı sayfa) sessizce geçilmez; sayfa numarası (4) ile OCR/manuel inceleme uyarısı üretilir.",
+    "Rapor tam kapsamlı inceleme yapılmış gibi davranmaz (coverage_complete=False).",
+    "Okunabilir olan Sayfa 2'deki 30 gün -> 90 gün ödeme vadesi farkı kritik bulgu olarak yakalanır."
+  ]
+}
